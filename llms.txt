@@ -10,4 +10,4 @@
 - [La carte de France muette en jeu](https://geographie.wagramconseil.fr/france.html): fleuves, montagnes, régions, départements.
 - [Le jeu des 13 régions](https://geographie.wagramconseil.fr/): puzzle gratuit.
 - [Ma dictée](https://dictee.wagramconseil.fr/): dictées lues à voix haute du CP au CM2.
-- [Jeux Express](https://jeux.wagramconseil.fr/): tables de multiplication et calcul mental.
+- [Jeux Express](https://jeux.wagramconseil.fr/tables-express.html): tables de multiplication et calcul mental.
