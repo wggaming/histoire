@@ -1,5 +1,7 @@
 # La frise d'histoire CM1-CM2 (histoire.wagramconseil.fr)
 
+**Site en ligne : [histoire.wagramconseil.fr](https://histoire.wagramconseil.fr/)** · tous les jeux et simulateurs : [jeux.wagramconseil.fr/nos-jeux.html](https://jeux.wagramconseil.fr/nos-jeux.html) · [vote.wagramconseil.fr](https://vote.wagramconseil.fr/) · [frais.wagramconseil.fr](https://frais.wagramconseil.fr/) · [freelance.wagramconseil.fr](https://freelance.wagramconseil.fr/)
+
 Site statique (GitHub Pages, branche `main` = production). Jeu : frise muette, dates, ordre, contrôle /20, erreurs, profils. Gratuit : le Moyen Âge ; frise complète 4,99 € (code FR-) ; Pass famille 19,99 € (code PA-).
 
 | Je veux changer… | Fichier |
