@@ -11,3 +11,8 @@
 - [Le jeu des 13 régions](https://geographie.wagramconseil.fr/): puzzle gratuit.
 - [Ma dictée](https://dictee.wagramconseil.fr/): dictées lues à voix haute du CP au CM2.
 - [Jeux Express](https://jeux.wagramconseil.fr/): tables de multiplication et calcul mental.
+- [Maths en jeu](https://maths.wagramconseil.fr/): les maths du CP au CM2.
+- [Français en jeu](https://francais.wagramconseil.fr/): lire, conjuguer, accorder, du CP au CM2.
+- [Anglais en jeu](https://anglais.wagramconseil.fr/): les premiers mots et phrases, du CP au CM2.
+- [Sciences en jeu](https://sciences.wagramconseil.fr/): le vivant, l'eau, le ciel, du CP au CM2.
+- [Tous nos jeux pour réviser](https://jeux.wagramconseil.fr/nos-jeux.html): la liste complète, classe par classe, et les prix.
