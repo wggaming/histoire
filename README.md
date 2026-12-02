@@ -1,6 +1,6 @@
 # La frise d'histoire CM1-CM2 (histoire.wagramconseil.fr)
 
-Site statique (GitHub Pages, branche `main` = production). Jeu : frise muette, dates, ordre, contrôle /20, erreurs, profils. Gratuit : le Moyen Âge ; frise complète 4,99 € (code FR-) ; Pass tous les jeux 14,99 € (code PA-).
+Site statique (GitHub Pages, branche `main` = production). Jeu : frise muette, dates, ordre, contrôle /20, erreurs, profils. Gratuit : le Moyen Âge ; frise complète 4,99 € (code FR-) ; Pass famille 19,99 € (code PA-).
 
 | Je veux changer… | Fichier |
 | --- | --- |
