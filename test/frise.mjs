@@ -19,12 +19,12 @@ async function repondre(p, juste) {
 }
 let p = await page();
 await p.screenshot({ path: '/tmp/claude-0/build/frise-gratuit.png' });
-for (let i = 0; i < 6; i++) await repondre(p, true);
-const n1 = await p.textContent('#fin .note'); if (!/18 \/ 18/.test(n1)) throw new Error('frise ' + n1);
+for (let i = 0; i < 8; i++) await repondre(p, true);
+const n1 = await p.textContent('#fin .note'); if (!/24 \/ 24/.test(n1)) throw new Error('frise ' + n1);
 await p.click('#encore'); await p.click('#modes [data-m="dates"]');
 await p.screenshot({ path: '/tmp/claude-0/build/frise-dates.png' });
-for (let i = 0; i < 6; i++) await repondre(p, true);
-if (!/18 \/ 18/.test(await p.textContent('#fin .note'))) throw new Error('dates');
+for (let i = 0; i < 8; i++) await repondre(p, true);
+if (!/24 \/ 24/.test(await p.textContent('#fin .note'))) throw new Error('dates');
 await p.click('#encore'); await p.click('#modes [data-m="ordre"]');
 for (let i = 0; i < 3; i++) await repondre(p, true);
 if (!/9 \/ 9/.test(await p.textContent('#fin .note'))) throw new Error('ordre ' + await p.textContent('#fin .note'));

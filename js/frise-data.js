@@ -1,11 +1,22 @@
-/* Repères de la frise d'histoire (CM1-CM2), d'après les repères du programme d'histoire du cycle 3 (projet de programme de juin 2025) et les repères classiques de l'école.
+/* Repères de la frise d'histoire (CM1-CM2), d'après le programme d'histoire du cycle 3 (BO spécial n° 11 du 26/11/2015) et le projet du CSP de juin 2025 (CM1 : royaume de France, Église au Moyen Âge, monarchie XVIe-XVIIe, explorations, 1789).
+   Dates historiques vérifiées : le projet 2025 écrit « 1515 » pour l'arrivée de Léonard de Vinci (1516), « 1689 » pour Versailles (1682) et attribue 1488 à Vasco de Gama (c'est Bartolomeu Dias).
    an : position sur la frise (nombre décimal pour les dates précises d'une même année) ; date : texte affiché ; txt : l'événement. */
 var FRISE = [
+  { id: 'avant-la-france', titre: 'Avant la France', classe: 'CM1', items: [
+    { an: -16000, date: 'il y a 18 000 ans', txt: 'Des hommes préhistoriques peignent la grotte de Lascaux' },
+    { an: -4500, date: 'vers 4500 av. J.-C.', txt: 'Les premiers menhirs sont dressés à Carnac' },
+    { an: -600, date: 'vers 600 av. J.-C.', txt: 'Des Grecs fondent Marseille (Massalia)' },
+    { an: -52, date: '52 av. J.-C.', txt: 'Alésia : Vercingétorix se rend à Jules César' },
+    { an: 50, date: 'Ier siècle', txt: 'Les Romains construisent le pont du Gard' },
+    { an: 476, date: '476', txt: 'Fin de l\'Empire romain d\'Occident' }
+  ] },
   { id: 'moyen-age', titre: 'Le Moyen Âge', classe: 'CM1', libre: true, items: [
     { an: 481, date: 'vers 481', txt: 'Clovis devient roi des Francs' },
     { an: 800, date: '800', txt: 'Charlemagne est sacré empereur' },
     { an: 987, date: '987', txt: 'Hugues Capet devient roi de France' },
     { an: 1050, date: 'Xe – XIIe siècle', txt: 'La France se couvre d\'églises romanes' },
+    { an: 1163, date: '1163', txt: 'Début de la construction de Notre-Dame de Paris' },
+    { an: 1226, date: '1226 – 1270', txt: 'Le règne de Louis IX (Saint Louis)' },
     { an: 1337, date: '1337 – 1453', txt: 'La guerre de Cent Ans' },
     { an: 1429, date: '1429', txt: 'Jeanne d\'Arc délivre Orléans' }
   ] },
@@ -16,13 +27,28 @@ var FRISE = [
     { an: 1328, date: '1328 – 1589', txt: 'Les Valois (François Ier)' },
     { an: 1589, date: '1589 – 1792', txt: 'Les Bourbons (Henri IV, Louis XIV)' }
   ] },
-  { id: 'temps-modernes', titre: 'Les Temps modernes', classe: 'CM1', items: [
-    { an: 1492, date: '1492', txt: 'Christophe Colomb arrive en Amérique' },
+  { id: 'renaissance', titre: 'La Renaissance', classe: 'CM1', items: [
+    { an: 1450, date: 'vers 1450', txt: 'Gutenberg invente l\'imprimerie' },
     { an: 1515, date: '1515', txt: 'François Ier devient roi : victoire de Marignan' },
+    { an: 1516, date: '1516', txt: 'Léonard de Vinci vient en France, invité par François Ier' },
+    { an: 1519, date: '1519', txt: 'Mort de Léonard de Vinci ; début de la construction de Chambord' },
+    { an: 1539, date: '1539', txt: 'Ordonnance de Villers-Cotterêts : les actes officiels s\'écrivent en français' }
+  ] },
+  { id: 'explorations', titre: 'Les grandes explorations', classe: 'CM1', items: [
+    { an: 1488, date: '1488', txt: 'Bartolomeu Dias passe le cap de Bonne-Espérance' },
+    { an: 1492, date: '1492', txt: 'Christophe Colomb arrive en Amérique' },
+    { an: 1498, date: '1498', txt: 'Vasco de Gama atteint l\'Inde par la mer' },
     { an: 1519, date: '1519 – 1522', txt: 'L\'expédition de Magellan fait le tour du monde' },
+    { an: 1534, date: '1534', txt: 'Jacques Cartier explore le Canada' }
+  ] },
+  { id: 'temps-modernes', titre: 'Henri IV et Louis XIV', classe: 'CM1', items: [
+    { an: 1562, date: '1562 – 1598', txt: 'Les guerres de Religion entre catholiques et protestants' },
+    { an: 1572, date: '24 août 1572', txt: 'Le massacre de la Saint-Barthélemy' },
     { an: 1598, date: '1598', txt: 'Henri IV signe l\'édit de Nantes' },
-    { an: 1643, date: '1643 – 1715', txt: 'Le règne de Louis XIV' },
-    { an: 1682, date: '1682', txt: 'Louis XIV s\'installe au château de Versailles' }
+    { an: 1610, date: '1610', txt: 'Henri IV est assassiné par Ravaillac' },
+    { an: 1643, date: '1643 – 1715', txt: 'Le règne de Louis XIV, le Roi-Soleil' },
+    { an: 1682, date: '1682', txt: 'Louis XIV s\'installe au château de Versailles' },
+    { an: 1685, date: '1685', txt: 'Louis XIV révoque l\'édit de Nantes' }
   ] },
   { id: '1789', titre: 'L\'année 1789', classe: 'CM1', items: [
     { an: 1789.34, date: '5 mai 1789', txt: 'Ouverture des États généraux' },
@@ -31,11 +57,14 @@ var FRISE = [
     { an: 1789.59, date: '4 août 1789', txt: 'L\'abolition des privilèges' },
     { an: 1789.65, date: '26 août 1789', txt: 'La Déclaration des droits de l\'homme et du citoyen' }
   ] },
-  { id: 'revolution-empire', titre: 'La Révolution et l\'Empire', classe: 'CM2', items: [
+  { id: 'revolution-empire', titre: 'La Révolution et l\'Empire', classe: 'CM1', items: [
+    { an: 1791, date: '1791', txt: 'Louis XVI tente de fuir : il est arrêté à Varennes' },
     { an: 1792, date: '1792', txt: 'Naissance de la République' },
     { an: 1793, date: '1793', txt: 'Exécution du roi Louis XVI' },
+    { an: 1799, date: '1799', txt: 'Coup d\'État : Napoléon Bonaparte prend le pouvoir' },
     { an: 1802, date: '1802', txt: 'Bonaparte rétablit l\'esclavage' },
-    { an: 1804, date: '1804', txt: 'Napoléon Ier est sacré empereur' },
+    { an: 1804.22, date: '21 mars 1804', txt: 'Le Code civil' },
+    { an: 1804.92, date: '2 décembre 1804', txt: 'Napoléon Ier est sacré empereur' },
     { an: 1815, date: '1815', txt: 'Défaite de Waterloo : fin de l\'Empire' }
   ] },
   { id: 'xixe', titre: 'Le XIXe siècle', classe: 'CM2', items: [
