@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="jeux.css">
 </head>
 <body>
+<!-- Barre commune des jeux Wagram Conseil (même code sur jeux, dictee, geographie, histoire) -->
+<nav class="wg-jeux" aria-label="Nos jeux pour réviser"><b>Nos jeux :</b><a href="https://jeux.wagramconseil.fr/" data-wg="tables" onclick="window.track&&track('barre-jeux-tables')">✖️ Tables</a><a href="https://dictee.wagramconseil.fr/" data-wg="dictee" onclick="window.track&&track('barre-jeux-dictee')">✏️ Dictée</a><a href="https://geographie.wagramconseil.fr/" data-wg="geo" onclick="window.track&&track('barre-jeux-geo')">🗺️ Géo<span class="wg-l">graphie</span></a><a href="https://histoire.wagramconseil.fr/" aria-current="page" data-wg="histoire" onclick="window.track&&track('barre-jeux-histoire')">📜 Histoire</a></nav><style>.wg-jeux{display:flex;gap:6px;justify-content:center;overflow-x:auto;scrollbar-width:none;padding:max(8px,env(safe-area-inset-top,0px)) 10px 4px;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}.wg-jeux::-webkit-scrollbar{display:none}.wg-jeux b{flex:0 0 auto;align-self:center;font-weight:600;opacity:.7;margin-right:2px}.wg-jeux a{flex:0 0 auto;padding:7px 11px;border-radius:999px;background:rgba(127,127,127,.14);color:inherit;text-decoration:none;white-space:nowrap}.wg-jeux a:hover{background:rgba(127,127,127,.24)}.wg-jeux a[aria-current]{background:rgba(127,127,127,.34)}@media (max-width:420px){.wg-jeux{justify-content:flex-start;gap:4px;padding-left:8px;padding-right:8px;font-size:13px;letter-spacing:-.1px}.wg-jeux a{padding:6px 8px}.wg-jeux b,.wg-jeux .wg-l{display:none}}</style>
 <main class="game">
 <header>
   <h1>La frise d'histoire</h1>
@@ -45,7 +47,7 @@
 <div class="ask"><p id="q" aria-live="polite"></p><span class="pill" id="compte"></span><button class="ico" type="button" id="redire" aria-label="Répéter" title="Répéter">🗣️</button></div>
 <div id="zone"></div>
 <div class="end" id="fin" style="position:fixed;z-index:40" hidden></div>
-<p class="si-gratuit" style="text-align:center;margin:16px 0 0"><button class="btn gold" type="button" data-offre>🔓 Toute la frise CM1-CM2 : 4,99 € à vie</button><br><span class="petit">ou le Pass tous les jeux à 14,99 € (avec la carte de France, Ma dictée et Tables Express)</span></p>
+<p class="si-gratuit" style="text-align:center;margin:16px 0 0"><button class="btn" type="button" data-offre>🔓 Voir la version complète</button></p>
 </main>
 
 <section class="info">
@@ -66,7 +68,7 @@
 <li>1944 : le droit de vote des femmes. 1945 : la Sécurité sociale. 1957 : le traité de Rome. 1992 : Maastricht.</li>
 </ul>
 <h2>Gratuit et version complète</h2>
-<p>Gratuit : le Moyen Âge, dans les trois jeux. Version complète, 4,99 € une seule fois : toutes les périodes du CM1 et du CM2, les dynasties, le <b>contrôle noté sur 20</b>, <b>Mes erreurs</b> pour réviser et un <b>profil par enfant</b>. Les repères suivent ceux du programme d'histoire du cycle 3.</p>
+<p>Gratuit : le Moyen Âge, dans les trois jeux. Version complète, en paiement unique : toutes les périodes du CM1 et du CM2, les dynasties, le <b>contrôle noté sur 20</b>, <b>Mes erreurs</b> pour réviser et un <b>profil par enfant</b>. Les repères suivent ceux du programme d'histoire du cycle 3.</p>
 <div class="links">
 <a href="https://geographie.wagramconseil.fr/france.html"><b>La carte de France</b><span>Fleuves, montagnes, régions et départements sur la carte muette.</span></a>
 <a href="https://geographie.wagramconseil.fr/"><b>Le puzzle des 13 régions</b><span>Gratuit : glisse chaque région à sa place.</span></a>

@@ -176,7 +176,7 @@
     document.querySelectorAll('[data-offre]').forEach(function (b) { b.onclick = function () { WG.offre('frise'); }; });
     document.querySelectorAll('.si-gratuit').forEach(function (e) { e.hidden = premium; });
     var h = location.hash.slice(1); if (CH[h] && libre(h, 'frise')) S.ch = h;
-    majEtoiles(); partie(); WG.initAchat();
+    majEtoiles(); partie(); WG.initAchat('frise');
   }
   window.__frise = { etat: function () { return S; }, parCle: parCle }; // pour les tests automatiques
   init();
