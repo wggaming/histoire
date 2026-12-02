@@ -1,0 +1,15 @@
+# La frise d'histoire CM1-CM2 (histoire.wagramconseil.fr)
+
+Site statique (GitHub Pages, branche `main` = production). Jeu : frise muette, dates, ordre, contrôle /20, erreurs, profils. Gratuit : le Moyen Âge ; frise complète 4,99 € (code FR-) ; Pass tous les jeux 14,99 € (code PA-).
+
+| Je veux changer… | Fichier |
+| --- | --- |
+| Les repères (dates, événements, périodes, ce qui est gratuit) | `js/frise-data.js` |
+| Les jeux | `js/frise.js` |
+| Le prix affiché, l'offre, le code d'accès, les profils | `js/commun.js` (le même fichier existe dans wggaming/geographie : garder les deux identiques) |
+| Les couleurs | `jeux.css` |
+| Mentions légales, CGV | `legal.html` |
+
+Paiement et codes : Worker Cloudflare `dictee-ia` (dépôt wggaming/dictee, actions `acheter_jeu`, `retour`, `verifier`). Le code est enregistré dans le navigateur, par site : un client du Pass le ressaisit une fois ici (« J'ai déjà un code »).
+Statistiques : GoatCounter, chemins et événements préfixés `histoire`.
+Tests : `python3 -m http.server 8081` puis `node test/frise.mjs` (390 px).
