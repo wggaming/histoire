@@ -148,9 +148,10 @@
       if (S.etoiles >= max * .7) WG.confettis();
     }
     WG.gagne();
-    f.innerHTML = '<div class="card"><h2>' + h + '</h2>' + corps + '<div class="go"><button class="btn main" type="button" id="encore">Rejouer</button>' + (S.mode !== 'controle' ? '<button class="btn" type="button" id="vers-ctrl">Contrôle noté</button>' : '<button class="btn" type="button" id="vers-err">Mes erreurs</button>') + '</div>' + (premium ? '' : '<p class="petit">La version complète débloque toutes les périodes du CM1 et du CM2, le contrôle et la révision des erreurs.</p>') + '</div>';
+    f.innerHTML = '<div class="card"><h2>' + h + '</h2>' + corps + '<div class="go"><button class="btn main" type="button" id="encore">Rejouer</button>' + (S.mode !== 'controle' ? '<button class="btn" type="button" id="vers-ctrl">Contrôle noté</button>' : '<button class="btn" type="button" id="vers-err">Mes erreurs</button>') + '</div><p style="margin:10px 0 0"><button class="btn" type="button" id="defi">📲 Défier un copain</button></p>' + (premium ? '' : '<p class="petit">La version complète débloque toutes les périodes du CM1 et du CM2, le contrôle et la révision des erreurs.</p>') + '</div>';
     f.hidden = false; window.scrollTo({ top: 0, behavior: 'smooth' });
     $('#encore').onclick = partie;
+    $('#defi').onclick = function () { var u = 'https://histoire.wagramconseil.fr/?utm_source=partage&utm_medium=defi&utm_campaign=frise', t = 'Je m\'entraîne sur la frise d\'histoire : Clovis, Charlemagne, 1789… Tu me bats ?'; if (window.track) track('defi-frise'); if (navigator.share) navigator.share({ title: 'La frise d\'histoire', text: t, url: u }).catch(function () {}); else window.open('https://wa.me/?text=' + encodeURIComponent(t + ' ' + u), '_blank', 'noopener'); };
     var vc = $('#vers-ctrl'); if (vc) vc.onclick = function () { choisirMode('controle'); };
     var ve = $('#vers-err'); if (ve) ve.onclick = function () { choisirMode('erreurs'); };
     majEtoiles();
