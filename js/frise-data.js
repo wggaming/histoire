@@ -2,6 +2,17 @@
    Dates historiques vérifiées : le projet 2025 écrit « 1515 » pour l'arrivée de Léonard de Vinci (1516), « 1689 » pour Versailles (1682) et attribue 1488 à Vasco de Gama (c'est Bartolomeu Dias).
    an : position sur la frise (nombre décimal pour les dates précises d'une même année) ; date : texte affiché ; txt : l'événement. */
 var FRISE = [
+  /* Saison (décembre) : repères repris de la page histoire-de-noel.html (vérifiés le 04/12). bonus : hors contrôle noté. */
+  { id: 'noel', titre: '🎄 Noël dans l\'histoire', classe: 'Décembre', bonus: true, items: [
+    { an: 336, date: 'vers 336', txt: 'À Rome, plus ancienne trace connue d\'un Noël fêté le 25 décembre' },
+    { an: 497, date: 'vers 496 – 499', txt: 'Clovis, roi des Francs, est baptisé à Reims un jour de Noël' },
+    { an: 800.98, date: '25 décembre 800', txt: 'Charlemagne est sacré empereur à Rome, le jour de Noël' },
+    { an: 1066.98, date: '25 décembre 1066', txt: 'Guillaume le Conquérant est couronné roi d\'Angleterre' },
+    { an: 1223, date: '1223', txt: 'François d\'Assise organise une crèche vivante en Italie' },
+    { an: 1521, date: '1521', txt: 'À Sélestat, en Alsace, plus ancienne mention écrite du sapin de Noël' },
+    { an: 1823, date: '1823', txt: 'Un poème américain imagine le traîneau et les rennes du Père Noël' },
+    { an: 1914.95, date: 'décembre 1914', txt: 'Trêve de Noël : sur une partie du front, des soldats ennemis cessent de se battre' }
+  ] },
   { id: 'avant-la-france', titre: 'Avant la France', classe: 'CM1', items: [
     { an: -16000, date: 'il y a 18 000 ans', txt: 'Des hommes préhistoriques peignent la grotte de Lascaux' },
     { an: -4500, date: 'vers 4500 av. J.-C.', txt: 'Les premiers menhirs sont dressés à Carnac' },
