@@ -107,3 +107,27 @@ var FRISE = [
     { an: 1989, date: '1989', txt: 'Chute du mur de Berlin' }
   ] }
 ];
+
+/* Repères ajoutés le 06/12 (soir), en FIN de chaque période : les clés (période|rang) des erreurs déjà enregistrées ne bougent pas. */
+(function () {
+  var plus = {
+    'avant-la-france': [
+      { an: -450000, date: 'il y a 450 000 ans', txt: 'L\'homme de Tautavel vit dans les Pyrénées' },
+      { an: -6000, date: 'vers 6000 av. J.-C.', txt: 'Les premiers agriculteurs et éleveurs s\'installent (le Néolithique)' },
+      { an: -58, date: '58 av. J.-C.', txt: 'Jules César commence la conquête de la Gaule' }
+    ],
+    'renaissance': [
+      { an: 1494, date: '1494', txt: 'Charles VIII lance les guerres d\'Italie' },
+      { an: 1503, date: 'vers 1503', txt: 'Léonard de Vinci commence à peindre la Joconde' }
+    ],
+    'explorations': [
+      { an: 1521, date: '1521', txt: 'Hernán Cortés s\'empare de Tenochtitlan, la capitale des Aztèques' },
+      { an: 1532, date: '1532', txt: 'Francisco Pizarro capture Atahualpa, l\'empereur des Incas' }
+    ],
+    '1789': [
+      { an: 1789.2, date: 'mars – avril 1789', txt: 'Les Français écrivent les cahiers de doléances' },
+      { an: 1789.56, date: 'juillet – août 1789', txt: 'La Grande Peur dans les campagnes' }
+    ]
+  };
+  FRISE.forEach(function (c) { (plus[c.id] || []).forEach(function (it) { c.items.push(it); }); });
+})();
