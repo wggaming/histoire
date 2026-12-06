@@ -18,7 +18,9 @@ var FRISE = [
     { an: 1163, date: '1163', txt: 'Début de la construction de Notre-Dame de Paris' },
     { an: 1226, date: '1226 – 1270', txt: 'Le règne de Louis IX (Saint Louis)' },
     { an: 1337, date: '1337 – 1453', txt: 'La guerre de Cent Ans' },
-    { an: 1429, date: '1429', txt: 'Jeanne d\'Arc délivre Orléans' }
+    { an: 1429, date: '1429', txt: 'Jeanne d\'Arc délivre Orléans' },
+    { an: 1066, date: '1066', txt: 'Guillaume le Conquérant, duc de Normandie, conquiert l\'Angleterre' },
+    { an: 1214, date: '1214', txt: 'Philippe Auguste remporte la bataille de Bouvines' }
   ] },
   { id: 'dynasties', titre: 'Les dynasties de rois', classe: 'CM1', items: [
     { an: 481, date: '481 – 751', txt: 'Les Mérovingiens (Clovis)' },
@@ -32,14 +34,16 @@ var FRISE = [
     { an: 1515, date: '1515', txt: 'François Ier devient roi : victoire de Marignan' },
     { an: 1516, date: '1516', txt: 'Léonard de Vinci vient en France, invité par François Ier' },
     { an: 1519, date: '1519', txt: 'Mort de Léonard de Vinci ; début de la construction de Chambord' },
-    { an: 1539, date: '1539', txt: 'Ordonnance de Villers-Cotterêts : les actes officiels s\'écrivent en français' }
+    { an: 1539, date: '1539', txt: 'Ordonnance de Villers-Cotterêts : les actes officiels s\'écrivent en français' },
+    { an: 1547, date: '1547', txt: 'Mort de François Ier' }
   ] },
   { id: 'explorations', titre: 'Les grandes explorations', classe: 'CM1', items: [
     { an: 1488, date: '1488', txt: 'Bartolomeu Dias passe le cap de Bonne-Espérance' },
     { an: 1492, date: '1492', txt: 'Christophe Colomb arrive en Amérique' },
     { an: 1498, date: '1498', txt: 'Vasco de Gama atteint l\'Inde par la mer' },
     { an: 1519, date: '1519 – 1522', txt: 'L\'expédition de Magellan fait le tour du monde' },
-    { an: 1534, date: '1534', txt: 'Jacques Cartier explore le Canada' }
+    { an: 1534, date: '1534', txt: 'Jacques Cartier explore le Canada' },
+    { an: 1608, date: '1608', txt: 'Samuel de Champlain fonde Québec' }
   ] },
   { id: 'temps-modernes', titre: 'Henri IV et Louis XIV', classe: 'CM1', items: [
     { an: 1562, date: '1562 – 1598', txt: 'Les guerres de Religion entre catholiques et protestants' },
@@ -48,14 +52,16 @@ var FRISE = [
     { an: 1610, date: '1610', txt: 'Henri IV est assassiné par Ravaillac' },
     { an: 1643, date: '1643 – 1715', txt: 'Le règne de Louis XIV, le Roi-Soleil' },
     { an: 1682, date: '1682', txt: 'Louis XIV s\'installe au château de Versailles' },
-    { an: 1685, date: '1685', txt: 'Louis XIV révoque l\'édit de Nantes' }
+    { an: 1685, date: '1685', txt: 'Louis XIV révoque l\'édit de Nantes' },
+    { an: 1635, date: '1635', txt: 'Richelieu fonde l\'Académie française' }
   ] },
   { id: '1789', titre: 'L\'année 1789', classe: 'CM1', items: [
     { an: 1789.34, date: '5 mai 1789', txt: 'Ouverture des États généraux' },
     { an: 1789.47, date: '20 juin 1789', txt: 'Le serment du Jeu de paume' },
     { an: 1789.53, date: '14 juillet 1789', txt: 'La prise de la Bastille' },
     { an: 1789.59, date: '4 août 1789', txt: 'L\'abolition des privilèges' },
-    { an: 1789.65, date: '26 août 1789', txt: 'La Déclaration des droits de l\'homme et du citoyen' }
+    { an: 1789.65, date: '26 août 1789', txt: 'La Déclaration des droits de l\'homme et du citoyen' },
+    { an: 1789.8, date: '5 et 6 octobre 1789', txt: 'Le roi et sa famille sont ramenés de Versailles à Paris' }
   ] },
   { id: 'revolution-empire', titre: 'La Révolution et l\'Empire', classe: 'CM1', items: [
     { an: 1791, date: '1791', txt: 'Louis XVI tente de fuir : il est arrêté à Varennes' },
@@ -65,7 +71,8 @@ var FRISE = [
     { an: 1802, date: '1802', txt: 'Bonaparte rétablit l\'esclavage' },
     { an: 1804.22, date: '21 mars 1804', txt: 'Le Code civil' },
     { an: 1804.92, date: '2 décembre 1804', txt: 'Napoléon Ier est sacré empereur' },
-    { an: 1815, date: '1815', txt: 'Défaite de Waterloo : fin de l\'Empire' }
+    { an: 1815, date: '1815', txt: 'Défaite de Waterloo : fin de l\'Empire' },
+    { an: 1800, date: '1800', txt: 'Bonaparte crée la Banque de France' }
   ] },
   { id: 'xixe', titre: 'Le XIXe siècle', classe: 'CM2', items: [
     { an: 1769, date: '1769', txt: 'James Watt améliore la machine à vapeur' },
@@ -73,7 +80,10 @@ var FRISE = [
     { an: 1848, date: '1848', txt: 'Suffrage universel masculin et abolition de l\'esclavage' },
     { an: 1881, date: '1881 – 1882', txt: 'Lois Jules Ferry : école gratuite, laïque et obligatoire' },
     { an: 1885, date: '1885', txt: 'Pasteur réussit le vaccin contre la rage' },
-    { an: 1905, date: '1905', txt: 'Loi de séparation des Églises et de l\'État' }
+    { an: 1905, date: '1905', txt: 'Loi de séparation des Églises et de l\'État' },
+    { an: 1889, date: '1889', txt: 'La tour Eiffel est construite pour l\'Exposition universelle' },
+    { an: 1895, date: '1895', txt: 'Les frères Lumière présentent le cinématographe' },
+    { an: 1903, date: '1903', txt: 'Le premier Tour de France cycliste' }
   ] },
   { id: 'guerres', titre: 'Les deux guerres mondiales', classe: 'CM2', items: [
     { an: 1914, date: '1914 – 1918', txt: 'La Première Guerre mondiale' },
@@ -82,7 +92,8 @@ var FRISE = [
     { an: 1940.46, date: '18 juin 1940', txt: 'L\'appel du général de Gaulle' },
     { an: 1942.54, date: '1942', txt: 'La rafle du Vél d\'Hiv' },
     { an: 1944.43, date: '6 juin 1944', txt: 'Le débarquement en Normandie' },
-    { an: 1945.35, date: '8 mai 1945', txt: 'Capitulation de l\'Allemagne nazie' }
+    { an: 1945.35, date: '8 mai 1945', txt: 'Capitulation de l\'Allemagne nazie' },
+    { an: 1916, date: '1916', txt: 'La bataille de Verdun' }
   ] },
   { id: 'depuis-1945', titre: 'Depuis 1944', classe: 'CM2', items: [
     { an: 1944.3, date: '1944', txt: 'Les femmes obtiennent le droit de vote' },
@@ -90,6 +101,9 @@ var FRISE = [
     { an: 1957, date: '1957', txt: 'Traité de Rome : naissance de la CEE' },
     { an: 1958, date: '1958', txt: 'Début de la Ve République' },
     { an: 1992, date: '1992', txt: 'Traité de Maastricht : l\'Union européenne' },
-    { an: 2002, date: '2002', txt: 'L\'euro arrive dans les porte-monnaie' }
+    { an: 2002, date: '2002', txt: 'L\'euro arrive dans les porte-monnaie' },
+    { an: 1969, date: '1969', txt: 'Premiers pas d\'un homme sur la Lune' },
+    { an: 1981, date: '1981', txt: 'Abolition de la peine de mort en France' },
+    { an: 1989, date: '1989', txt: 'Chute du mur de Berlin' }
   ] }
 ];
