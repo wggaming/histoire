@@ -37,10 +37,17 @@ for (let i = 0; i < 3; i++) await repondre(p, true);
 if (!/9 \/ 9/.test(await p.textContent('#fin .note'))) throw new Error('ordre ' + await p.textContent('#fin .note'));
 await p.click('#encore'); await p.click('#periodes [data-c="guerres"]');
 if (!(await p.isVisible('.modal .offre.pass'))) throw new Error('pas d\'offre sur période verrouillée');
+await p.click('.modal .x');
+// frise de Noël (saison) : 1re puce, verrouillée en gratuit -> offre
+if ((await p.getAttribute('#periodes .chip:first-child', 'data-c')) !== 'noel') throw new Error('Noël pas en tête');
+await p.click('#periodes [data-c="noel"]');
+if (!(await p.isVisible('.modal .offre.pass'))) throw new Error('pas d\'offre sur Noël');
 // version complète
 p = await page('FR-AAHS8-2UTEY');
 await p.click('#modes [data-m="controle"]');
 for (let i = 0; i < 20; i++) await repondre(p, i !== 5 && i !== 11);
+const bonusCtrl = await p.evaluate(() => window.__frise.etat().q.filter(q => q.k && q.k.startsWith('noel|')).length);
+if (bonusCtrl) throw new Error('Noël dans le contrôle');
 const n2 = await p.textContent('#fin .note'); console.log('contrôle', n2); if (!/18 \/ 20/.test(n2)) throw new Error('contrôle ' + n2);
 await p.screenshot({ path: '/tmp/claude-0/build/frise-controle.png' });
 if (await p.isVisible('#fin #fin-offre')) throw new Error('bouton offre chez un client');
@@ -48,6 +55,10 @@ await p.click('#vers-err'); await p.waitForTimeout(300);
 for (let i = 0; i < 2; i++) await repondre(p, true);
 const reste = await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('wg-frise-p1')).erreurs).length);
 if (reste !== 0) throw new Error('erreurs restantes ' + reste);
+await p.click('#encore'); await p.click('#modes [data-m="frise"]'); await p.click('#periodes [data-c="noel"]');
+for (let i = 0; i < 8; i++) await repondre(p, true);
+if (!/24 \/ 24/.test(await p.textContent('#fin .note'))) throw new Error('frise Noël');
+await p.screenshot({ path: '/tmp/claude-0/build/frise-noel.png', fullPage: true });
 await p.click('#encore'); await p.click('#modes [data-m="frise"]'); await p.click('#periodes [data-c="1789"]');
 await p.screenshot({ path: '/tmp/claude-0/build/frise-1789.png', fullPage: true });
 console.log('ERREURS', errs); if (errs.length) process.exit(1);
