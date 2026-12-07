@@ -12,7 +12,7 @@
   var bravo = function () { return OK[Math.floor(Math.random() * OK.length)]; };
   var libre = function (ch, mode) { return premium || (CH[ch].libre && mode !== 'controle' && mode !== 'erreurs'); };
 
-  function say(h, v) { $('#q').innerHTML = h; if (v) WG.dire(v); }
+  function say(h, v) { $('#q').innerHTML = h; if (v) WG.dire(friseVoix(v)); } /* friseVoix (js/frise-data.js) : dates et chiffres romains lus correctement */
   function compteur(t) { $('#compte').textContent = t; }
   function noterErreur(k) { var d = WG.data('frise'); d.erreurs[k] = Math.min(3, (d.erreurs[k] || 0) + 1); WG.save('frise', d); }
   function oublierErreur(k) { var d = WG.data('frise'); if (d.erreurs[k]) { d.erreurs[k]--; if (d.erreurs[k] <= 0) delete d.erreurs[k]; WG.save('frise', d); } }
@@ -173,7 +173,7 @@
     var pc = $('#periodes');
     FRISE.forEach(function (c) { var b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.dataset.c = c.id; b.innerHTML = esc(c.titre) + (libre(c.id, 'frise') ? '' : '<span class="lock" aria-label="version complète">🔒</span>'); b.onclick = function () { choisirPeriode(c.id); }; pc.appendChild(b); });
     document.querySelectorAll('#modes button').forEach(function (b) { if (!premium && (b.dataset.m === 'controle' || b.dataset.m === 'erreurs')) b.insertAdjacentHTML('beforeend', '<span class="lock">🔒</span>'); b.onclick = function () { choisirMode(b.dataset.m); }; });
-    $('#redire').onclick = function () { var q = S.q && S.q[S.i]; if (q && q.k) WG.dire(parCle[q.k].txt); };
+    $('#redire').onclick = function () { var q = S.q && S.q[S.i]; if (q && q.k) WG.dire(friseVoix(parCle[q.k].txt)); };
     var son = $('#son'); son.setAttribute('aria-pressed', WG.son()); son.onclick = function () { WG.setSon(!WG.son()); son.setAttribute('aria-pressed', WG.son()); };
     $('#profil').onclick = function () { WG.profilsUI('frise', function () { majEtoiles(); partie(); }); };
     document.querySelectorAll('[data-offre]').forEach(function (b) { b.onclick = function () { WG.offre('frise'); }; });

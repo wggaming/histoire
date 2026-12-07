@@ -14,4 +14,4 @@ Site statique (GitHub Pages, branche `main` = production). Jeu : frise muette, d
 
 Paiement et codes : Worker Cloudflare `dictee-ia` (dépôt wggaming/dictee, actions `acheter_jeu`, `retour`, `verifier`). Le code est enregistré dans le navigateur, par site : un client du Pass le ressaisit une fois ici (« J'ai déjà un code »).
 Statistiques : GoatCounter, chemins et événements préfixés `histoire`.
-Tests : `python3 -m http.server 8081` puis `node test/frise.mjs` (390 px).
+Tests : `node test/voix.test.js` (dates cohérentes avec la frise, texte lu par la voix : « avant Jésus-Christ », chiffres romains, intervalles), puis `python3 -m http.server 8081` et `node test/frise.mjs` (390 px).

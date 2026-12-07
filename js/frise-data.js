@@ -25,7 +25,7 @@ var FRISE = [
     { an: 481, date: 'vers 481', txt: 'Clovis devient roi des Francs' },
     { an: 800, date: '800', txt: 'Charlemagne est sacré empereur' },
     { an: 987, date: '987', txt: 'Hugues Capet devient roi de France' },
-    { an: 1050, date: 'Xe – XIIe siècle', txt: 'La France se couvre d\'églises romanes' },
+    { an: 1050, date: 'XIe – XIIe siècles', txt: 'La France se couvre d\'églises romanes' },
     { an: 1163, date: '1163', txt: 'Début de la construction de Notre-Dame de Paris' },
     { an: 1226, date: '1226 – 1270', txt: 'Le règne de Louis IX (Saint Louis)' },
     { an: 1337, date: '1337 – 1453', txt: 'La guerre de Cent Ans' },
@@ -142,3 +142,26 @@ var FRISE = [
   };
   FRISE.forEach(function (c) { (plus[c.id] || []).forEach(function (it) { c.items.push(it); }); });
 })();
+
+/* Texte lu par la voix (relecture du 07/12/2026) : la synthèse vocale lit mal « av. J.-C. », les chiffres romains
+   (« François Ier », « XIe siècle », « Ve République »), les intervalles « 1226 – 1270 » et « 18 000 ».
+   On garde le texte affiché tel quel et on ne change que ce qui est prononcé. Testé par test/voix.test.js. */
+var FRISE_ORDINAUX = { I: 'premier', II: 'deuxième', III: 'troisième', IV: 'quatrième', V: 'cinquième', VI: 'sixième', VII: 'septième', VIII: 'huitième', IX: 'neuvième', X: 'dixième',
+  XI: 'onzième', XII: 'douzième', XIII: 'treizième', XIV: 'quatorzième', XV: 'quinzième', XVI: 'seizième', XVII: 'dix-septième', XVIII: 'dix-huitième', XIX: 'dix-neuvième', XX: 'vingtième', XXI: 'vingt et unième' };
+var FRISE_CARDINAUX = { II: 'deux', III: 'trois', IV: 'quatre', V: 'cinq', VI: 'six', VII: 'sept', VIII: 'huit', IX: 'neuf', X: 'dix', XI: 'onze', XII: 'douze',
+  XIII: 'treize', XIV: 'quatorze', XV: 'quinze', XVI: 'seize', XVII: 'dix-sept', XVIII: 'dix-huit' };
+function friseVoix(t) {
+  return String(t)
+    .replace(/(\d) (\d{3})\b/g, '$1$2')                                    // 18 000 → 18000 (lu « dix-huit mille »)
+    .replace(/\bav\. J\.-C\./g, 'avant Jésus-Christ')
+    .replace(/\b(Louis|Henri|François|Charles|Napoléon|Philippe)\s+(I)er\b/g, '$1 premier')
+    .replace(/\b(Louis|Henri|François|Charles|Napoléon|Philippe)\s+([IVX]+)\b/g, function (m, nom, r) { return FRISE_CARDINAUX[r] ? nom + ' ' + FRISE_CARDINAUX[r] : m; })
+    .replace(/\b([IVX]+)(?:er|e)\s+–\s+([IVX]+)e\s+siècles?\b/g, function (m, a, b) { return FRISE_ORDINAUX[a] && FRISE_ORDINAUX[b] ? 'du ' + FRISE_ORDINAUX[a] + ' au ' + FRISE_ORDINAUX[b] + ' siècle' : m; })
+    .replace(/\b([IVX]+)(?:er|e)\b/g, function (m, r) { return FRISE_ORDINAUX[r] || m; })
+    .replace(/\bvers (\d+) – (\d+)\b/g, 'entre $1 et $2')
+    .replace(/\b(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) – /g, 'de $1 à ') // mars – avril 1789
+    .replace(/\b(\d+) – (\d+)\b/g, 'de $1 à $2')                            // 1226 – 1270
+    .replace(/\bCEE\b/g, 'Communauté économique européenne')
+    .replace(/\bVél d'Hiv\b/g, 'Vel d\'Hiv');
+}
+if (typeof module !== 'undefined') module.exports = { FRISE: FRISE, friseVoix: friseVoix };
