@@ -116,7 +116,7 @@
     else if (S.mode === 'ordre') {
       S.q = [0, 1, 2].map(function () { var s = WG.shuffle(items).slice(0, 4); return { t: 'ordre', serie: s }; });
     } else if (S.controle) {
-      var m = WG.shuffle(TOUS);
+      var m = WG.shuffle(TOUS.filter(function (x) { return !CH[x.ch].bonus; })); /* la frise de Noël reste hors contrôle */
       S.q = m.slice(0, 12).map(function (it) { return { t: 'date', k: it.k }; }).concat(m.slice(12, 20).map(function (it) { return { t: 'frise', k: it.k }; }));
       S.q = WG.shuffle(S.q);
     } else {
@@ -160,7 +160,7 @@
   }
   function majEtoiles() { var b = WG.data('frise').best || {}, n = 0; for (var k in b) n += b[k]; $('#etoiles').textContent = n; $('#profil').textContent = '👤 ' + WG.profil().nom; }
   function choisirPeriode(c) {
-    if (!libre(c, 'frise')) return WG.offre('frise', '« ' + CH[c].titre + ' » fait partie de la frise complète');
+    if (!libre(c, 'frise')) { if (CH[c].bonus) WG.track('verrou-' + c); return WG.offre('frise', '« ' + CH[c].titre + ' » fait partie de la frise complète'); }
     if (S.mode === 'controle' || S.mode === 'erreurs') S.mode = 'frise';
     S.ch = c; partie();
   }
