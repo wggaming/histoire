@@ -12,6 +12,20 @@
   var bravo = function () { return OK[Math.floor(Math.random() * OK.length)]; };
   var libre = function (ch, mode) { return premium || (CH[ch].libre && mode !== 'controle' && mode !== 'erreurs'); };
 
+  /* Périodes à cocher (demande de Matthieu 08/12 : « cocher plusieurs choses ») : en Dates, Ordre, Contrôle et Mes erreurs,
+     on coche une ou plusieurs périodes (retenu sur l'appareil) ; la frise muette montre une période à la fois. */
+  var MULTI = { dates: 1, ordre: 1, controle: 1, erreurs: 1 };
+  function coches() {
+    var c = (WG.store.get('frise-periodes', null) || (S.mode === 'controle' || S.mode === 'erreurs' ? FRISE.filter(function (x) { return !x.bonus; }).map(function (x) { return x.id; }) : [S.ch]))
+      .filter(function (x) { return CH[x] && (premium || CH[x].libre); });
+    return c.length ? FRISE.map(function (x) { return x.id; }).filter(function (x) { return c.indexOf(x) >= 0; }) : [premium ? S.ch : 'moyen-age'];
+  }
+  function basculer(c) {
+    var l = coches(), i = l.indexOf(c);
+    if (i >= 0) { if (l.length === 1) { say('Garde au moins une période cochée.'); return; } l.splice(i, 1); } else l.push(c);
+    WG.store.set('frise-periodes', l); WG.track('frise-periode-' + (i >= 0 ? 'sans-' : 'avec-') + c);
+    partie();
+  }
   function say(h, v) { $('#q').innerHTML = h; if (v) WG.dire(friseVoix(v)); } /* friseVoix (js/frise-data.js) : dates et chiffres romains lus correctement */
   function compteur(t) { $('#compte').textContent = t; }
   function noterErreur(k) { var d = WG.data('frise'); d.erreurs[k] = Math.min(3, (d.erreurs[k] || 0) + 1); WG.save('frise', d); }
@@ -30,7 +44,7 @@
   function questionFrise() {
     var q = S.q[S.i], it = parCle[q.k];
     if (S.controle || S.mode === 'erreurs') dessinerFrise(it.ch, {});
-    say((S.controle ? '<span class="petit">' + esc(CH[it.ch].titre) + ' · </span>' : '') + 'Où va : <b>' + esc(it.txt) + '</b> ? Touche sa date.', it.txt + '. Où va cet événement sur la frise ?');
+    say((S.controle || (MULTI[S.mode] && coches().length > 1) ? '<span class="petit">' + esc(CH[it.ch].titre) + ' · </span>' : '') + 'Où va : <b>' + esc(it.txt) + '</b> ? Touche sa date.', it.txt + '. Où va cet événement sur la frise ?');
   }
   function toucherSlot(k, b) {
     if (S.bloque || !S.q) return;
@@ -51,7 +65,7 @@
     var proches = autres.filter(function (x) { return x.ch === it.ch || Math.abs(x.an - it.an) < 120; });
     var choix = []; proches.concat(autres).forEach(function (x) { if (choix.length < 3 && choix.indexOf(x.date) < 0) choix.push(x.date); });
     choix = WG.shuffle(choix.concat([it.date]));
-    say((S.controle ? '<span class="petit">' + esc(CH[it.ch].titre) + ' · </span>' : '') + 'Quelle est la date : <b>' + esc(it.txt) + '</b> ?', it.txt + '. Quelle est la date ?');
+    say((S.controle || (MULTI[S.mode] && coches().length > 1) ? '<span class="petit">' + esc(CH[it.ch].titre) + ' · </span>' : '') + 'Quelle est la date : <b>' + esc(it.txt) + '</b> ?', it.txt + '. Quelle est la date ?');
     zone.innerHTML = '<div class="qcm">' + choix.map(function (d) { return '<button class="btn" type="button">' + esc(d) + '</button>'; }).join('') + '</div>';
     zone.querySelectorAll('.qcm .btn').forEach(function (b) {
       b.onclick = function () {
@@ -108,20 +122,22 @@
   function partie() {
     $('#fin').hidden = true; S.bloque = false; S.controle = S.mode === 'controle';
     S.essais = {}; S.etoiles = 0; S.points = 0; S.fautes = []; S.i = -1;
-    document.querySelectorAll('#periodes .chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.c === S.ch && !S.controle && S.mode !== 'erreurs'); });
+    var multi = !!MULTI[S.mode], l = coches(), items = [].concat.apply([], l.map(function (c) { return CH[c].items; }));
+    document.querySelectorAll('#periodes .chip').forEach(function (b) { b.setAttribute('aria-pressed', multi ? l.indexOf(b.dataset.c) >= 0 : b.dataset.c === S.ch); });
+    $('#periodes').classList.toggle('multi', multi); $('#periodes-aide').hidden = !multi;
     document.querySelectorAll('#modes button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === S.mode); });
-    var items = CH[S.ch].items;
-    if (S.mode === 'frise') { S.q = WG.shuffle(items).map(function (it) { return { t: 'frise', k: it.k }; }); dessinerFrise(S.ch, {}); }
-    else if (S.mode === 'dates') S.q = WG.shuffle(items).map(function (it) { return { t: 'date', k: it.k }; });
+    if (S.mode === 'frise') { S.q = WG.shuffle(CH[S.ch].items).map(function (it) { return { t: 'frise', k: it.k }; }); dessinerFrise(S.ch, {}); }
+    else if (S.mode === 'dates') S.q = WG.shuffle(items).slice(0, l.length > 1 ? 15 : items.length).map(function (it) { return { t: 'date', k: it.k }; });
     else if (S.mode === 'ordre') {
       S.q = [0, 1, 2].map(function () { var s = WG.shuffle(items).slice(0, 4); return { t: 'ordre', serie: s }; });
     } else if (S.controle) {
-      var m = WG.shuffle(TOUS.filter(function (x) { return !CH[x.ch].bonus; })); /* la frise de Noël reste hors contrôle */
-      S.q = m.slice(0, 12).map(function (it) { return { t: 'date', k: it.k }; }).concat(m.slice(12, 20).map(function (it) { return { t: 'frise', k: it.k }; }));
+      /* 20 questions (12 dates, 8 sur la frise) sur les périodes cochées ; la frise de Noël n'y est que si elle est cochée */
+      var m = WG.shuffle(items), nd = Math.round(Math.min(20, m.length) * .6);
+      S.q = m.slice(0, nd).map(function (it) { return { t: 'date', k: it.k }; }).concat(m.slice(nd, 20).map(function (it) { return { t: 'frise', k: it.k }; }));
       S.q = WG.shuffle(S.q);
     } else {
       var E = WG.data('frise').erreurs;
-      S.q = WG.shuffle(Object.keys(E).filter(function (k) { return parCle[k]; })).slice(0, 15).map(function (k) { return { t: 'date', k: k }; });
+      S.q = WG.shuffle(Object.keys(E).filter(function (k) { return parCle[k] && l.indexOf(parCle[k].ch) >= 0; })).slice(0, 15).map(function (k) { return { t: 'date', k: k }; });
       if (!S.q.length) { zone.innerHTML = ''; compteur(''); say('Aucune erreur à réviser 🎉 Fais un <b>contrôle</b> pour vérifier que tout est su.'); return; }
     }
     suivante();
@@ -135,16 +151,16 @@
   function fin() {
     var d = WG.data('frise'), h, corps, f = $('#fin');
     if (S.controle) {
-      var note = S.points; d.notes = (d.notes || []).concat([{ n: note, t: Date.now() }]).slice(-10); WG.save('frise', d); WG.track('frise-controle-fin');
+      var note = Math.round(S.points * 20 / S.q.length); d.notes = (d.notes || []).concat([{ n: note, t: Date.now() }]).slice(-10); WG.save('frise', d); WG.track('frise-controle-fin');
       h = WG.mention(note); corps = '<div class="note">' + note + ' / 20</div><p>' + esc(WG.profil().nom) + ', voici ta note du contrôle.</p>' + (S.fautes.length ? '<p><b>À revoir :</b></p><ul class="fautes">' + S.fautes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p>Aucune faute !</p>');
       if (note >= 15) WG.confettis();
     } else if (S.mode === 'erreurs') {
       h = 'Révision finie !'; corps = '<p>Il reste ' + Object.keys(WG.data('frise').erreurs).length + ' erreur(s) à revoir. Une erreur disparaît quand tu la trouves du premier coup.</p>';
     } else {
-      var max = S.q.length * 3, cle = S.ch + ':' + S.mode; d.best = d.best || {}; var nouveau = S.etoiles > (d.best[cle] || 0); if (nouveau) d.best[cle] = S.etoiles; WG.save('frise', d);
+      var lp = S.mode === 'frise' ? [S.ch] : coches(), max = S.q.length * 3, cle = lp.join('+') + ':' + S.mode; d.best = d.best || {}; var nouveau = S.etoiles > (d.best[cle] || 0); if (nouveau) d.best[cle] = S.etoiles; WG.save('frise', d);
       WG.track('frise-fin-' + S.mode);
       h = S.etoiles === max ? 'Parfait !' : S.etoiles >= max * .7 ? 'Superbe !' : 'Bravo !';
-      corps = '<div class="note">★ ' + S.etoiles + ' / ' + max + '</div><p>' + esc(CH[S.ch].titre) + (nouveau ? ' · nouveau record !' : ' · record : ' + d.best[cle]) + '</p>';
+      corps = '<div class="note">★ ' + S.etoiles + ' / ' + max + '</div><p>' + esc(lp.map(function (c) { return CH[c].titre; }).join(' + ')) + (nouveau ? ' · nouveau record !' : ' · record : ' + d.best[cle]) + '</p>';
       if (S.etoiles >= max * .7) WG.confettis();
     }
     WG.gagne();
@@ -160,12 +176,17 @@
   }
   function majEtoiles() { var b = WG.data('frise').best || {}, n = 0; for (var k in b) n += b[k]; $('#etoiles').textContent = n; $('#profil').textContent = '👤 ' + WG.profil().nom; }
   function choisirPeriode(c) {
+    if (MULTI[S.mode]) {
+      if (!premium && !CH[c].libre) return WG.offre('frise', '« ' + CH[c].titre + ' » fait partie de la frise complète');
+      return basculer(c);
+    }
     if (!libre(c, 'frise')) { if (CH[c].bonus) WG.track('verrou-' + c); return WG.offre('frise', '« ' + CH[c].titre + ' » fait partie de la frise complète'); }
     if (S.mode === 'controle' || S.mode === 'erreurs') S.mode = 'frise';
     S.ch = c; partie();
   }
   function choisirMode(m) {
     if ((m === 'controle' || m === 'erreurs') && !premium) return WG.offre('frise', m === 'controle' ? 'Le contrôle d\'histoire, noté sur 20' : 'La révision de tes erreurs');
+    if (MULTI[m] && !MULTI[S.mode] && coches().indexOf(S.ch) < 0) WG.store.set('frise-periodes', [S.ch]);
     S.mode = m; partie();
   }
 
