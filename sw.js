@@ -1,8 +1,8 @@
 /* Hors connexion : garde les jeux en cache pour jouer sans réseau (train, voiture, appli sur l'écran d'accueil).
    Pages et scripts : réseau d'abord (toujours la dernière version), cache si pas de réseau. Polices : cache d'abord.
    Ne touche ni aux statistiques (stats.js, GoatCounter), ni au paiement ni aux codes (autres domaines, requêtes POST). */
-var CACHE = 'histoire-v6';
-var BASE = ["/", "/histoire-de-noel.html", "/index.html", "/legal.html", "/ecran-accueil.js", "/jeux.css", "/js/commun.js", "/js/serie.js", "/js/frise-data.js", "/js/frise.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png"];
+var CACHE = 'histoire-v7';
+var BASE = ["/", "/histoire-de-noel.html", "/index.html", "/legal.html", "/ecran-accueil.js", "/veille.js", "/jeux.css", "/js/commun.js", "/js/serie.js", "/js/frise-data.js", "/js/frise.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(BASE.map(function (u) { return c.add(u).catch(function () {}); }));
