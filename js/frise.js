@@ -121,6 +121,7 @@
   /* ---------- parties ---------- */
   function partie() {
     $('#fin').hidden = true; S.bloque = false; S.controle = S.mode === 'controle';
+    if (window.WGA) WGA.depart();
     S.essais = {}; S.etoiles = 0; S.points = 0; S.fautes = []; S.i = -1;
     var multi = !!MULTI[S.mode], l = coches(), items = [].concat.apply([], l.map(function (c) { return CH[c].items; }));
     document.querySelectorAll('#periodes .chip').forEach(function (b) { b.setAttribute('aria-pressed', multi ? l.indexOf(b.dataset.c) >= 0 : b.dataset.c === S.ch); });
@@ -149,10 +150,10 @@
     if (q.t === 'frise') questionFrise(); else if (q.t === 'date') questionDate(); else questionOrdre();
   }
   function fin() {
-    var d = WG.data('frise'), h, corps, f = $('#fin');
+    var d = WG.data('frise'), h, corps, f = $('#fin'), album = '';
     if (S.controle) {
       var note = Math.round(S.points * 20 / S.q.length); d.notes = (d.notes || []).concat([{ n: note, t: Date.now() }]).slice(-10); WG.save('frise', d); WG.track('frise-controle-fin');
-      h = WG.mention(note); corps = '<div class="note">' + note + ' / 20</div><p>' + esc(WG.profil().nom) + ', voici ta note du contrôle.</p>' + (S.fautes.length ? '<p><b>À revoir :</b></p><ul class="fautes">' + S.fautes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p>Aucune faute !</p>');
+      h = WG.mention(note); corps = '<div class="note">' + note + ' / 20</div><p>' + esc(WG.nomProfil()) + ', voici ta note du contrôle.</p>' + (S.fautes.length ? '<p><b>À revoir :</b></p><ul class="fautes">' + S.fautes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p>Aucune faute !</p>');
       if (note >= 15) WG.confettis();
     } else if (S.mode === 'erreurs') {
       h = 'Révision finie !'; corps = '<p>Il reste ' + Object.keys(WG.data('frise').erreurs).length + ' erreur(s) à revoir. Une erreur disparaît quand tu la trouves du premier coup.</p>';
@@ -162,19 +163,25 @@
       h = S.etoiles === max ? 'Parfait !' : S.etoiles >= max * .7 ? 'Superbe !' : 'Bravo !';
       corps = '<div class="note">★ ' + S.etoiles + ' / ' + max + '</div><p>' + esc(lp.map(function (c) { return CH[c].titre; }).join(' + ')) + (nouveau ? ' · nouveau record !' : ' · record : ' + d.best[cle]) + '</p>';
       if (S.etoiles >= max * .7) WG.confettis();
+      if (window.WGA && lp.length === 1) album = WGA.fin(lp[0], S.etoiles, max, S.q.length); /* autocollant et badge éclair : une seule période à la fois */
     }
     WG.gagne();
-    f.innerHTML = '<div class="card"><h2>' + h + '</h2>' + corps + '<div id="wg-serie"></div><div class="go"><button class="btn main" type="button" id="encore">Rejouer</button>' + (S.mode !== 'controle' ? '<button class="btn" type="button" id="vers-ctrl">Contrôle noté</button>' : '<button class="btn" type="button" id="vers-err">Mes erreurs</button>') + '</div><div class="go" style="margin-top:10px">' + (premium ? '' : '<button class="btn gold" type="button" id="fin-offre">🔓 Toute la frise</button>') + '<button class="btn" type="button" id="defi">📲 Défier un copain</button></div>' + (premium ? '' : '<p class="petit" style="margin:8px 0 0">Toutes les périodes du CM1 et du CM2, de Clovis à l\'euro, contrôle noté.</p>') + '</div>';
+    f.innerHTML = '<div class="card"><h2>' + h + '</h2>' + corps + album + '<div id="wg-serie"></div><div class="go"><button class="btn main" type="button" id="encore">Rejouer</button>' + (S.mode !== 'controle' ? '<button class="btn" type="button" id="vers-ctrl">Contrôle noté</button>' : '<button class="btn" type="button" id="vers-err">Mes erreurs</button>') + '</div><div class="go" style="margin-top:10px">' + (premium ? '' : '<button class="btn gold" type="button" id="fin-offre">🔓 Toute la frise</button>') + '<button class="btn" type="button" id="defi">📲 Défier un copain</button></div>' + (premium ? '' : '<p class="petit" style="margin:8px 0 0">Toutes les périodes du CM1 et du CM2, de Clovis à l\'euro, contrôle noté.</p>') + '</div>';
     f.hidden = false; window.scrollTo({ top: 0, behavior: 'smooth' });
     $('#encore').onclick = partie;
     $('#defi').onclick = function () { var u = 'https://histoire.wagramconseil.fr/?utm_source=partage&utm_medium=defi&utm_campaign=frise', t = 'Je m\'entraîne sur la frise d\'histoire : Clovis, Charlemagne, 1789… Tu me bats ?'; if (window.track) track('defi-frise'); if (navigator.share) navigator.share({ title: 'La frise d\'histoire', text: t, url: u }).catch(function () {}); else window.open('https://wa.me/?text=' + encodeURIComponent(t + ' ' + u), '_blank', 'noopener'); };
     var fo = $('#fin-offre'); if (fo) fo.onclick = function () { WG.track('fin-vers-offre'); WG.offre('frise', 'Bravo ! Passe à la frise d\'histoire complète'); };
-    if (window.WGSerie) WGSerie.fin($('#wg-serie')); /* série de jours 🔥 (js/serie.js) */
+    if (album) WGA.brancherFin(f, majEtoiles); else if (window.WGSerie) WGSerie.fin($('#wg-serie')); /* série de jours 🔥 : dans l'album (js/fidelite.js) ou js/serie.js */
     var vc = $('#vers-ctrl'); if (vc) vc.onclick = function () { choisirMode('controle'); };
     var ve = $('#vers-err'); if (ve) ve.onclick = function () { choisirMode('erreurs'); };
     majEtoiles();
   }
-  function majEtoiles() { var b = WG.data('frise').best || {}, n = 0; for (var k in b) n += b[k]; $('#etoiles').textContent = n; $('#profil').textContent = '👤 ' + WG.profil().nom; }
+  function majEtoiles() {
+    var b = WG.data('frise').best || {}, n = 0; for (var k in b) n += b[k];
+    $('#etoiles').textContent = window.WGA ? WGA.total() : n; $('#profil').textContent = '👤 ' + WG.nomProfil();
+    if (window.WGA) WGA.ligne($('.top'), lancerAlbum, CH[S.ch] && CH[S.ch].classe); /* 📒 Mon album · 🐾 · ⚡ · 🔥 (js/album.js), comme les jeux de matières */
+  }
+  function lancerAlbum(id) { if (!CH[id]) return false; if (!libre(id, 'frise')) { WG.offre('frise', '« ' + CH[id].titre + ' » fait partie de la frise complète'); return true; } S.mode = 'frise'; S.ch = id; partie(); return true; }
   function choisirPeriode(c) {
     if (MULTI[S.mode]) {
       if (!premium && !CH[c].libre) return WG.offre('frise', '« ' + CH[c].titre + ' » fait partie de la frise complète');
@@ -200,6 +207,7 @@
     document.querySelectorAll('[data-offre]').forEach(function (b) { b.onclick = function () { WG.offre('frise'); }; });
     document.querySelectorAll('.si-gratuit').forEach(function (e) { e.hidden = premium; });
     var h = location.hash.slice(1); if (CH[h] && libre(h, 'frise')) S.ch = h;
+    if (window.WGA) { var db = WG.data('frise').best || {}; Object.keys(db).forEach(function (k) { var p = k.split(':'); if (CH[p[0]] && p[1]) WGA.reprendre(p[0], db[k], (p[1] === 'ordre' ? 3 : CH[p[0]].items.length) * 3); }); }
     majEtoiles(); partie(); WG.initAchat('frise');
   }
   window.__frise = { etat: function () { return S; }, parCle: parCle }; // pour les tests automatiques
