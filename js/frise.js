@@ -126,6 +126,9 @@
     var multi = !!MULTI[S.mode], l = coches(), items = [].concat.apply([], l.map(function (c) { return CH[c].items; }));
     document.querySelectorAll('#periodes .chip').forEach(function (b) { b.setAttribute('aria-pressed', multi ? l.indexOf(b.dataset.c) >= 0 : b.dataset.c === S.ch); });
     $('#periodes').classList.toggle('multi', multi); $('#periodes-aide').hidden = !multi;
+    /* sur téléphone, les puces tiennent sur une rangée : la puce choisie reste visible (22/12) */
+    var rg = $('#periodes'), pr = rg.querySelector('[aria-pressed=true]');
+    if (pr && (pr.offsetLeft - rg.offsetLeft < rg.scrollLeft || pr.offsetLeft - rg.offsetLeft + pr.offsetWidth > rg.scrollLeft + rg.clientWidth)) rg.scrollLeft = pr.offsetLeft - rg.offsetLeft - (rg.clientWidth - pr.offsetWidth) / 2;
     document.querySelectorAll('#modes button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === S.mode); });
     if (S.mode === 'frise') { S.q = WG.shuffle(CH[S.ch].items).map(function (it) { return { t: 'frise', k: it.k }; }); dessinerFrise(S.ch, {}); }
     else if (S.mode === 'dates') S.q = WG.shuffle(items).slice(0, l.length > 1 ? 15 : items.length).map(function (it) { return { t: 'date', k: it.k }; });
