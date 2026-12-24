@@ -118,8 +118,31 @@
     else say((detail ? esc(detail) + ' ' : 'Non. ') + 'Essaie encore !');
   }
 
+  /* ---------- départ ---------- */
+  /* Le gros bouton « Jouer » (24/12, accord de Matthieu) : la première période jamais jouée sur la frise, puis en Dates, puis dans l'Ordre,
+     puis celles qui n'ont pas toutes leurs étoiles, puis une au hasard ; jamais une période verrouillée ni la frise de Noël.
+     Si plusieurs périodes sont cochées, il joue leurs dates. */
+  var NOMS_M = { frise: 'Frise', dates: 'Dates', ordre: 'Ordre' };
+  function prochaine() {
+    var c = (WG.store.get('frise-periodes', null) || []).filter(function (x) { return CH[x] && libre(x, 'dates'); });
+    if (c.length > 1) return { l: c, m: 'dates', nom: 'Mes ' + c.length + ' périodes cochées' };
+    var b = WG.data('frise').best || {}, dispo = [];
+    ['frise', 'dates', 'ordre'].forEach(function (m) { FRISE.forEach(function (x) { if (!x.bonus && libre(x.id, m)) dispo.push({ l: [x.id], m: m, cle: x.id + ':' + m, max: (m === 'ordre' ? 3 : x.items.length) * 3, nom: x.titre + ' · ' + NOMS_M[m] }); }); });
+    return dispo.filter(function (p) { return b[p.cle] == null; })[0] || dispo.filter(function (p) { return b[p.cle] < p.max; })[0] || WG.shuffle(dispo)[0];
+  }
+  function accueil() {
+    var n = prochaine();
+    S.q = null; S.bloque = false; S.mode = 'frise'; S.ch = n.l[0]; $('#fin').hidden = true;
+    document.querySelectorAll('#periodes .chip, #modes button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    $('#periodes').classList.remove('multi'); var r = $('#periodes'), pu = r.querySelector('[data-c="' + S.ch + '"]'); r.scrollLeft = pu.offsetLeft - r.offsetLeft - (r.clientWidth - pu.offsetWidth) / 2; $('#periodes-aide').hidden = true;
+    $('.game').classList.add('accueil'); compteur(''); say('Touche <b>Jouer</b>, ou choisis une période.');
+    zone.innerHTML = '<button class="btn main jouer" type="button" id="vite">▶ Jouer<small>' + esc(n.nom) + '</small></button>';
+    $('#vite').onclick = function () { WG.track('jouer-vite'); if (MULTI[n.m]) WG.store.set('frise-periodes', n.l); S.mode = n.m; S.ch = n.l[0]; partie(); };
+  }
+
   /* ---------- parties ---------- */
   function partie() {
+    $('.game').classList.remove('accueil');
     $('#fin').hidden = true; S.bloque = false; S.controle = S.mode === 'controle';
     if (window.WGA) WGA.depart();
     S.essais = {}; S.etoiles = 0; S.points = 0; S.fautes = []; S.i = -1;
@@ -206,12 +229,12 @@
     document.querySelectorAll('#modes button').forEach(function (b) { if (!premium && (b.dataset.m === 'controle' || b.dataset.m === 'erreurs')) b.insertAdjacentHTML('beforeend', '<span class="lock">🔒</span>'); b.onclick = function () { choisirMode(b.dataset.m); }; });
     $('#redire').onclick = function () { var q = S.q && S.q[S.i]; if (q && q.k) WG.dire(friseVoix(parCle[q.k].txt)); };
     var son = $('#son'); son.setAttribute('aria-pressed', WG.son()); son.onclick = function () { WG.setSon(!WG.son()); son.setAttribute('aria-pressed', WG.son()); };
-    $('#profil').onclick = function () { WG.profilsUI('frise', function () { majEtoiles(); partie(); }); };
+    $('#profil').onclick = function () { WG.profilsUI('frise', function () { majEtoiles(); accueil(); }); };
     document.querySelectorAll('[data-offre]').forEach(function (b) { b.onclick = function () { WG.offre('frise'); }; });
     document.querySelectorAll('.si-gratuit').forEach(function (e) { e.hidden = premium; });
-    var h = location.hash.slice(1); if (CH[h] && libre(h, 'frise')) S.ch = h;
+    var h = location.hash.slice(1), direct = CH[h] && libre(h, 'frise'); if (direct) S.ch = h;
     if (window.WGA) { var db = WG.data('frise').best || {}; Object.keys(db).forEach(function (k) { var p = k.split(':'); if (CH[p[0]] && p[1]) WGA.reprendre(p[0], db[k], (p[1] === 'ordre' ? 3 : CH[p[0]].items.length) * 3); }); }
-    majEtoiles(); partie(); WG.initAchat('frise');
+    majEtoiles(); if (direct) partie(); else accueil(); WG.initAchat('frise');
   }
   window.__frise = { etat: function () { return S; }, parCle: parCle }; // pour les tests automatiques
   init();

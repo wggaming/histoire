@@ -19,6 +19,7 @@ async function repondre(p, juste) {
 }
 let p = await page();
 await p.screenshot({ path: '/tmp/claude-0/build/frise-gratuit.png' });
+await p.click('#vite');
 for (let i = 0; i < 10; i++) await repondre(p, true);
 const n1 = await p.textContent('#fin .note'); if (!/30 \/ 30/.test(n1)) throw new Error('frise ' + n1);
 await p.screenshot({ path: '/tmp/claude-0/build/frise-fin.png' });
