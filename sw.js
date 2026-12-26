@@ -1,8 +1,8 @@
 /* Hors connexion : garde les jeux en cache pour jouer sans réseau (train, voiture, appli sur l'écran d'accueil).
    Pages et scripts : réseau d'abord (toujours la dernière version), cache si pas de réseau.
    Ne touche ni aux statistiques (stats.js, GoatCounter), ni au paiement ni aux codes (autres domaines, requêtes POST). */
-var CACHE = 'histoire-v13';
-var BASE = ["/", "/polices/polices.css", "/polices/fredoka.woff2", "/sauvegarde.js", "/bilan.html", "/js/bilan.js", "/histoire-de-noel.html", "/index.html", "/legal.html", "/ecran-accueil.js", "/veille.js", "/jeux.css", "/js/commun.js", "/js/fidelite.js", "/js/album.js", "/js/serie.js", "/js/frise-data.js", "/js/frise.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png"];
+var CACHE = 'histoire-v14';
+var BASE = ["/", "/wagram-jeux.svg", "/wagram.css", "/polices/polices.css", "/polices/fredoka.woff2", "/sauvegarde.js", "/bilan.html", "/js/bilan.js", "/histoire-de-noel.html", "/index.html", "/legal.html", "/ecran-accueil.js", "/veille.js", "/jeux.css", "/js/commun.js", "/js/fidelite.js", "/js/album.js", "/js/serie.js", "/js/frise-data.js", "/js/frise.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(BASE.map(function (u) { return c.add(new Request(u, { cache: 'reload' })).catch(function () {}); }));
